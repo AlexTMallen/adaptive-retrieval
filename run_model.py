@@ -130,12 +130,12 @@ def get_few_shot_examples_genread(knowledge, generate_function, n_examples, genr
                 if pid not in few_shot_examples:
                     few_shot_examples[pid] = []
                 generation = get_genread_passage(row2.question, genread_template, generate_function, max_new_tokens=max_new_tokens)
-                few_shot_examples[pid].append(get_few_shot_text_with_retrieval(row2, {row2.question: {"ctxs": [{"id": -1, "text": generation}]}}, "genread"))
+                few_shot_examples[pid].append(get_few_shot_text_with_retrieval(row2, {row2.question.replace("?", "").lower(): {"ctxs": [{"id": -1, "text": generation}]}}, "genread"))
     else:
         few_shot_examples = []
         for row2 in knowledge.sample(n=n_examples + 1).iloc:
             generation = get_genread_passage(row2.question, genread_template, generate_function, max_new_tokens=max_new_tokens)
-            few_shot_examples.append(get_few_shot_text_with_retrieval(row2, {row2.question: {"ctxs": [{"id": -1, "text": generation}]}}, "genread"))
+            few_shot_examples.append(get_few_shot_text_with_retrieval(row2, {row2.question.replace("?", "").lower(): {"ctxs": [{"id": -1, "text": generation}]}}, "genread"))
     
     return few_shot_examples
 
